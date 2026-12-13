@@ -1,0 +1,24 @@
+/* Variables globales - Modo claro */
+:root {
+    --fondo: #f2f2f2;
+    --tarjeta: #ffffff;
+    --texto: #18181b;
+    --texto-secundario: #626269;
+    --rojo: #d71920;
+    --blanco: #ffffff;
+    --borde: #e2e2e2;
+    --radio: 16px;
+    --espacio: 12px;
+    --fuente-titulos: "Barlow Condensed", sans-serif;
+    --fuente-texto: "Inter", sans-serif;
+}
+/* Modo oscuro automático */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #111113;
+        --tarjeta: #242426;
+        --texto: #f5f5f5;
+        --texto-secundario: #b5b5b5;
+        --borde: #353538;
+    }
+}
