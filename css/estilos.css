@@ -1,18 +1,30 @@
+
 /* Importación de variables y fuentes */
+
 @import url("variables.css");
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
+
 /* Estilos generales */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     background-color: var(--fondo);
     color: var(--texto);
     font-family: var(--fuente-texto);
     padding: 24px;
 }
+
 /* Cabecera */
+
 header {
     text-align: center;
     margin-bottom: 30px;
+
     & h1 {
         font-family: var(--fuente-titulos);
         font-size: 4rem;
@@ -20,10 +32,19 @@ header {
         font-style: italic;
         letter-spacing: 3px;
     }
-    & span { color: var(--rojo); }
-    & p { color: var(--texto-secundario); font-size: 0.9rem; }
+
+    & span {
+        color: var(--rojo);
+    }
+
+    & p {
+        color: var(--texto-secundario);
+        font-size: 0.9rem;
+    }
 }
+
 /* Primer nivel de Grid: tres columnas */
+
 .bento {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
@@ -31,7 +52,9 @@ header {
     max-width: 1400px;
     margin: 0 auto;
 }
+
 /* Segundo nivel de Grid: grids anidados */
+
 .columna {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -39,7 +62,9 @@ header {
     gap: var(--espacio);
     min-width: 0;
 }
+
 /* Tarjetas con CSS anidado */
+
 .tarjeta {
     background-color: var(--tarjeta);
     border: 1px solid var(--borde);
@@ -48,41 +73,75 @@ header {
     text-align: center;
     align-content: center;
     overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+
     & h2 {
         font-family: var(--fuente-titulos);
         font-size: clamp(2rem, 3vw, 3.5rem);
         font-weight: 700;
     }
-    & h3 { font-family: var(--fuente-titulos); font-size: 1.5rem; }
-    & p { color: var(--texto-secundario); font-size: 0.8rem; margin-top: 6px; }
+
+    & h3 {
+        font-family: var(--fuente-titulos);
+        font-size: 1.5rem;
+    }
+
+    & p {
+        color: var(--texto-secundario);
+        font-size: 0.8rem;
+        margin-top: 6px;
+    }
+
     /* Animación al pasar el ratón */
+
     &:hover {
         transform: translateY(-4px);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 }
-/* Tarjetas que ocupan dos columnas o filas */
-.ancho { grid-column: span 2; }
-.alto { grid-row: span 2; }
+
+/* Tarjetas que ocupan dos columnas */
+
+.ancho {
+    grid-column: span 2;
+}
+
+/* Tarjetas que ocupan dos filas */
+
+.alto {
+    grid-row: span 2;
+}
+
+/* Tarjetas de color rojo */
+
 .roja {
     background-color: var(--rojo);
     color: var(--blanco);
     border-color: var(--rojo);
-    & p { color: var(--blanco); }
+
+    & p {
+        color: var(--blanco);
+    }
 }
+
 /* Tarjetas con imágenes */
+
 .foto {
     position: relative;
     padding: 0;
     min-height: 260px;
+
     & img {
         position: absolute;
         width: 100%;
         height: 100%;
         inset: 0;
         object-fit: cover;
+        object-position: center;
     }
+
     & h3 {
         position: absolute;
         bottom: 0;
@@ -90,10 +149,21 @@ header {
         width: 100%;
         padding: 20px 10px;
         color: var(--blanco);
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+        background: linear-gradient(
+            transparent,
+            rgba(0, 0, 0, 0.85)
+        );
     }
 }
+
+/* Encuadre de la fotografía de Charles Leclerc */
+
+.piloto img {
+    object-position: center center;
+}
+
 /* Representación de los neumáticos */
+
 .neumatico {
     display: block;
     width: 45px;
@@ -103,23 +173,52 @@ header {
     border: 5px solid;
     border-radius: 50%;
 }
-.blando { border-color: #e10600; }
-.medio { border-color: #ffd700; }
-.duro { border-color: #eeeeee; }
-.lluvia { border-color: #2585e8; }
+
+.blando {
+    border-color: #e10600;
+}
+
+.medio {
+    border-color: #ffd700;
+}
+
+.duro {
+    border-color: #eeeeee;
+}
+
+.lluvia {
+    border-color: #2585e8;
+}
+
+/* Pie de página */
+
 footer {
     text-align: center;
     padding: 30px 0 10px;
     color: var(--texto-secundario);
     font-size: 0.8rem;
-}
-/* Diseño responsive a 700px */
-@media (max-width: 700px) {
-    .bento { grid-template-columns: 1fr; }
-    body { padding: 12px; }
-    header h1 { font-size: 3rem; }
+
+    & p {
+        margin-bottom: 8px;
+    }
+
+    & a {
+        color: var(--texto-secundario);
+    }
 }
 
-.columna:last-child .foto img {
-    object-position: center top;
+/* Diseño responsive a 700px */
+
+@media (max-width: 700px) {
+    .bento {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
 }
